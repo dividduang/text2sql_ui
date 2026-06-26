@@ -1,0 +1,6 @@
+[plugin]
+summary = 'Text2SQL UI'
+version = '0.1.0'
+description = 'Text2SQL 数据集 / 数据源 / Few-shot 样例管理（自然语言查库），需与 ai_ui 插件一同安装'
+author = 'wu-clan'
+tags = ['ai', 'other']
