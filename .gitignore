@@ -1,5 +1,11 @@
-.omc/
-.DS_Store
 node_modules/
-dist/
-*.local
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+.claude/
+.omc/
+**/_*.sql
+**/_*.py
+**/_*.json
+**/_*.md

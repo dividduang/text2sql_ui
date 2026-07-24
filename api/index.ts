@@ -1,7 +1,6 @@
 import type { Recordable } from '@vben/types';
 
 import type { AIActionResult } from '#/plugins/ai/api';
-
 import type { PaginationResult } from '#/types';
 
 import { requestClient } from '#/api/request';
@@ -127,7 +126,9 @@ export async function updateDatasetApi(
 }
 
 export async function deleteDatasetApi(pk: number) {
-  return requestClient.delete<AIActionResult>(`/api/v1/text2sql/datasets/${pk}`);
+  return requestClient.delete<AIActionResult>(
+    `/api/v1/text2sql/datasets/${pk}`,
+  );
 }
 
 export async function getSelectableTablesApi(
@@ -220,7 +221,9 @@ export async function updateExampleApi(
 }
 
 export async function deleteExampleApi(pk: number) {
-  return requestClient.delete<AIActionResult>(`/api/v1/text2sql/examples/${pk}`);
+  return requestClient.delete<AIActionResult>(
+    `/api/v1/text2sql/examples/${pk}`,
+  );
 }
 
 export async function queryText2SqlApi(data: Text2SqlQueryParams) {

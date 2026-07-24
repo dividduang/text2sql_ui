@@ -2,19 +2,11 @@ import type { RouteRecordRaw } from 'vue-router';
 
 import { $t } from '#/locales';
 
+/** 菜单挂在 AI 下（backend access 以 sys_menu 为准）；静态路由仅作兜底 */
 const routes: RouteRecordRaw[] = [
   {
-    name: 'PluginText2Sql',
-    path: '/plugins/text2sql',
-    redirect: '/plugins/text2sql/dataset',
-    meta: {
-      title: $t('text2sql.menu'),
-      icon: 'mdi:database-search-outline',
-    },
-  },
-  {
-    name: 'PluginText2SqlDataset',
-    path: '/plugins/text2sql/dataset',
+    name: 'Text2SqlDataset',
+    path: '/plugins/ai/text2sql',
     component: () => import('../views/text2sql/index.vue'),
     meta: {
       title: $t('text2sql.dataset'),

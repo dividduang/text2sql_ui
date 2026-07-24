@@ -21,7 +21,7 @@
 ```
 text2sql/
 ├── plugin.toml                      # 插件清单
-├── routes/index.ts                  # 路由（/plugins/text2sql/dataset）
+├── routes/index.ts                  # 静态路由兜底（/plugins/ai/text2sql）
 ├── api/index.ts                     # API 调用
 ├── views/text2sql/
 │   ├── index.vue                    # 主页面（左右分栏：数据集列表 + 表/样例管理）
@@ -46,7 +46,7 @@ apps/web-antdv-next/src/plugins/text2sql
 
 ### 2. 后端菜单注册
 
-前端路由靠后端 `sys_menu` 驱动。确保后端 text2sql 插件的 `init.sql` 已执行（注册 `PluginText2Sql` / `Text2SqlDataset` 等菜单），且菜单已分配给当前用户角色（超管可见全部）。
+前端路由靠后端 `sys_menu` 驱动。确保后端 text2sql 插件的 `init.sql` 已执行（在 **AI → 数据集管理** 下注册 `Text2SqlDataset`，path=`/plugins/ai/text2sql`），且菜单已分配给当前用户角色（超管可见全部）。不单独挂「Text2SQL」顶级菜单。
 
 ### 3. 启动前端
 
@@ -64,9 +64,9 @@ pnpm dev
 ## 常见问题
 
 | 现象 | 排查 |
-|------|------|
-| 左侧菜单没有 Text2SQL | 后端 `init.sql` 未执行；或菜单未分配给当前角色 |
-| 访问 `/plugins/text2sql` 白屏 / 404 | 插件目录名不是 `text2sql`（带 `_ui` 会匹配不到组件）；或后端菜单 `component` 字段与目录不一致 |
+| --- | --- |
+| 侧栏 AI 下没有「数据集管理」 | 后端 `init.sql` 未执行；ai 菜单 `PluginAI` 不存在；或菜单未分配给当前角色 |
+| 访问 `/plugins/ai/text2sql` 白屏 / 404 | 插件目录名不是 `text2sql`（带 `_ui` 会匹配不到组件）；或后端菜单 `component` 仍是旧路径 |
 | `Failed to resolve import '#/...'` | 该插件目录下残留了 `package.json` / `tsconfig.json`（独立仓库遗留，删除即可，与其他插件保持一致） |
 
 ## 配套后端

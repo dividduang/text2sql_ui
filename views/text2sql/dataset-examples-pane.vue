@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import type { VbenFormProps } from '@vben/common-ui';
-import type { OnActionClickParams, VxeTableGridOptions } from '#/adapter/vxe-table';
+
 import type {
   AIText2SqlExampleParams,
   AIText2SqlExampleResult,
 } from '../../api';
 
+import type {
+  OnActionClickParams,
+  VxeTableGridOptions,
+} from '#/adapter/vxe-table';
+
 import { computed, ref, watch } from 'vue';
 
-import { VbenButton, useVbenModal } from '@vben/common-ui';
+import { useVbenModal, VbenButton } from '@vben/common-ui';
 import { MaterialSymbolsAdd } from '@vben/icons';
 import { $t } from '@vben/locales';
 
@@ -16,13 +21,13 @@ import { message } from 'antdv-next';
 
 import { useVbenForm } from '#/adapter/form';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
+
 import {
   createExampleApi,
   deleteExampleApi,
   getExampleListApi,
   updateExampleApi,
 } from '../../api';
-
 import { exampleSchema, useExampleColumns } from './data';
 
 const props = defineProps<{ datasetId?: number }>();
@@ -32,7 +37,11 @@ const formOptions: VbenFormProps = {
   showCollapseButton: true,
   submitButtonOptions: { content: $t('common.query') },
   schema: [
-    { component: 'Input', fieldName: 'question', label: $t('text2sql.page.example.question') },
+    {
+      component: 'Input',
+      fieldName: 'question',
+      label: $t('text2sql.page.example.question'),
+    },
     {
       component: 'Select',
       componentProps: {
@@ -89,11 +98,17 @@ function onRefresh() {
   gridApi.query();
 }
 
-function onActionClick({ code, row }: OnActionClickParams<AIText2SqlExampleResult>) {
+function onActionClick({
+  code,
+  row,
+}: OnActionClickParams<AIText2SqlExampleResult>) {
   switch (code) {
     case 'delete': {
       deleteExampleApi(row.id).then(() => {
-        message.success({ content: $t('text2sql.page.example.deleted'), key: 'action_process_msg' });
+        message.success({
+          content: $t('text2sql.page.example.deleted'),
+          key: 'action_process_msg',
+        });
         onRefresh();
       });
       break;
@@ -132,13 +147,12 @@ const [Modal, modalApi] = useVbenModal({
     modalApi.lock();
     try {
       const data = await formApi.getValues<AIText2SqlExampleParams>();
-      const payload: AIText2SqlExampleParams = { ...data, dataset_id: props.datasetId };
+      const payload: AIText2SqlExampleParams = {
+        ...data,
+        dataset_id: props.datasetId,
+      };
       const id = formData.value?.id;
-      if (id) {
-        await updateExampleApi(id, payload);
-      } else {
-        await createExampleApi(payload);
-      }
+      await (id ? updateExampleApi(id, payload) : createExampleApi(payload));
       message.success($t('text2sql.page.example.saved'));
       await modalApi.close();
       onRefresh();

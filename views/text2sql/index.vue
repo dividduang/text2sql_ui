@@ -6,20 +6,20 @@ import type {
 
 import { computed, onMounted, ref } from 'vue';
 
-import { Page, confirm, useVbenModal } from '@vben/common-ui';
+import { confirm, Page, useVbenModal } from '@vben/common-ui';
 import { IconifyIcon } from '@vben/icons';
 import { $t } from '@vben/locales';
 
 import { message } from 'antdv-next';
 
 import { useVbenForm } from '#/adapter/form';
+
 import {
   createDatasetApi,
   deleteDatasetApi,
   getDatasetListApi,
   updateDatasetApi,
 } from '../../api';
-
 import { datasetSchema } from './data';
 import DatasetExamplesPane from './dataset-examples-pane.vue';
 import DatasetTablesPane from './dataset-tables-pane.vue';
@@ -67,11 +67,7 @@ const [DatasetModal, datasetModalApi] = useVbenModal({
     try {
       const data = await datasetFormApi.getValues<AIText2SqlDatasetParams>();
       const id = datasetFormData.value?.id;
-      if (id) {
-        await updateDatasetApi(id, data);
-      } else {
-        await createDatasetApi(data);
-      }
+      await (id ? updateDatasetApi(id, data) : createDatasetApi(data));
       message.success($t('text2sql.page.dataset.saved'));
       await datasetModalApi.close();
       await loadDatasets();
@@ -126,13 +122,18 @@ onMounted(loadDatasets);
         <div
           class="flex items-center justify-between border-b border-border px-3 py-2.5"
         >
-          <span class="text-sm font-semibold">{{ $t('text2sql.page.dataset.title') }}</span>
+          <span class="text-sm font-semibold">{{
+            $t('text2sql.page.dataset.title')
+          }}</span>
           <a-button size="small" type="primary" @click="openCreateDataset">
             {{ $t('text2sql.page.dataset.add') }}
           </a-button>
         </div>
         <div class="flex-1 overflow-y-auto p-2">
-          <a-empty v-if="datasets.length === 0" :description="$t('text2sql.page.dataset.empty')" />
+          <a-empty
+            v-if="datasets.length === 0"
+            :description="$t('text2sql.page.dataset.empty')"
+          />
           <div
             v-for="d in datasets"
             :key="d.id"
@@ -148,7 +149,11 @@ onMounted(loadDatasets);
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
                   <span class="truncate text-sm font-medium">{{ d.name }}</span>
-                  <a-tag v-if="!d.enabled" color="default" class="!m-0 !text-xs">
+                  <a-tag
+                    v-if="!d.enabled"
+                    color="default"
+                    class="!m-0 !text-xs"
+                  >
                     {{ $t('text2sql.page.dataset.disabled') }}
                   </a-tag>
                 </div>
@@ -163,11 +168,7 @@ onMounted(loadDatasets);
                 class="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100"
                 @click.stop
               >
-                <a-button
-                  size="small"
-                  type="text"
-                  @click="openEditDataset(d)"
-                >
+                <a-button size="small" type="text" @click="openEditDataset(d)">
                   <IconifyIcon icon="mdi:pencil-outline" />
                 </a-button>
                 <a-button
@@ -189,14 +190,26 @@ onMounted(loadDatasets);
       >
         <div class="border-b border-border px-4 pt-3">
           <span class="text-sm font-semibold">
-            {{ selectedDataset ? selectedDataset.name : $t('text2sql.page.dataset.pleaseSelect') }}
+            {{
+              selectedDataset
+                ? selectedDataset.name
+                : $t('text2sql.page.dataset.pleaseSelect')
+            }}
           </span>
         </div>
-        <a-tabs v-model:activeKey="activeTab" class="flex-1 !px-3">
-          <a-tab-pane key="tables" :tab="$t('text2sql.page.table.tab')" class="!pt-2">
+        <a-tabs v-model:active-key="activeTab" class="flex-1 !px-3">
+          <a-tab-pane
+            key="tables"
+            :tab="$t('text2sql.page.table.tab')"
+            class="!pt-2"
+          >
             <DatasetTablesPane :dataset-id="selectedDatasetId" />
           </a-tab-pane>
-          <a-tab-pane key="examples" :tab="$t('text2sql.page.example.tab')" class="!pt-2">
+          <a-tab-pane
+            key="examples"
+            :tab="$t('text2sql.page.example.tab')"
+            class="!pt-2"
+          >
             <DatasetExamplesPane :dataset-id="selectedDatasetId" />
           </a-tab-pane>
         </a-tabs>

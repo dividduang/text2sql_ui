@@ -1,10 +1,11 @@
-import type { VbenFormSchema } from '#/adapter/form';
-import type { OnActionClickFn, VxeGridProps } from '#/adapter/vxe-table';
 import type {
   AIText2SqlDatasetResult,
   AIText2SqlExampleResult,
   AIText2SqlTableResult,
 } from '../../api';
+
+import type { VbenFormSchema } from '#/adapter/form';
+import type { OnActionClickFn, VxeGridProps } from '#/adapter/vxe-table';
 
 import { $t } from '@vben/locales';
 
@@ -16,7 +17,11 @@ export function useDatasetColumns(
   return [
     { field: 'seq', title: $t('common.table.id'), type: 'seq', width: 50 },
     { field: 'name', title: $t('text2sql.page.dataset.name'), minWidth: 160 },
-    { field: 'description', title: $t('text2sql.page.dataset.description'), align: 'left' },
+    {
+      field: 'description',
+      title: $t('text2sql.page.dataset.description'),
+      align: 'left',
+    },
     {
       field: 'enabled',
       title: $t('text2sql.page.dataset.status'),
@@ -43,7 +48,11 @@ export function useDatasetColumns(
 }
 
 export const datasetQuerySchema: VbenFormSchema[] = [
-  { component: 'Input', fieldName: 'name', label: $t('text2sql.page.dataset.nameQuery') },
+  {
+    component: 'Input',
+    fieldName: 'name',
+    label: $t('text2sql.page.dataset.nameQuery'),
+  },
   {
     component: 'Select',
     componentProps: {
@@ -102,9 +111,21 @@ export function useSelectedTableColumns(
   return [
     { field: 'seq', title: $t('common.table.id'), type: 'seq', width: 50 },
     { field: 'table_name', title: $t('text2sql.page.table.name'), width: 180 },
-    { field: 'schema_name', title: $t('text2sql.page.table.schema'), width: 100 },
-    { field: 'table_comment', title: $t('text2sql.page.table.comment'), align: 'left' },
-    { field: 'custom_desc', title: $t('text2sql.page.table.customDesc'), align: 'left' },
+    {
+      field: 'schema_name',
+      title: $t('text2sql.page.table.schema'),
+      width: 100,
+    },
+    {
+      field: 'table_comment',
+      title: $t('text2sql.page.table.comment'),
+      align: 'left',
+    },
+    {
+      field: 'custom_desc',
+      title: $t('text2sql.page.table.customDesc'),
+      align: 'left',
+    },
     {
       field: 'enabled',
       title: $t('text2sql.page.table.status'),
@@ -131,7 +152,11 @@ export function useSelectedTableColumns(
 }
 
 export const selectedTableQuerySchema: VbenFormSchema[] = [
-  { component: 'Input', fieldName: 'table_name', label: $t('text2sql.page.table.name') },
+  {
+    component: 'Input',
+    fieldName: 'table_name',
+    label: $t('text2sql.page.table.name'),
+  },
   {
     component: 'Select',
     componentProps: {
@@ -193,9 +218,23 @@ export function useExampleColumns(
 ): VxeGridProps['columns'] {
   return [
     { field: 'seq', title: $t('common.table.id'), type: 'seq', width: 50 },
-    { field: 'question', title: $t('text2sql.page.example.question'), align: 'left', minWidth: 200 },
-    { field: 'sql', title: $t('text2sql.page.example.sql'), align: 'left', minWidth: 240 },
-    { field: 'related_tables', title: $t('text2sql.page.example.relatedTables'), width: 160 },
+    {
+      field: 'question',
+      title: $t('text2sql.page.example.question'),
+      align: 'left',
+      minWidth: 200,
+    },
+    {
+      field: 'sql',
+      title: $t('text2sql.page.example.sql'),
+      align: 'left',
+      minWidth: 240,
+    },
+    {
+      field: 'related_tables',
+      title: $t('text2sql.page.example.relatedTables'),
+      width: 160,
+    },
     { field: 'note', title: $t('text2sql.page.example.note'), align: 'left' },
     {
       field: 'enabled',
@@ -223,7 +262,11 @@ export function useExampleColumns(
 }
 
 export const exampleQuerySchema: VbenFormSchema[] = [
-  { component: 'Input', fieldName: 'question', label: $t('text2sql.page.example.question') },
+  {
+    component: 'Input',
+    fieldName: 'question',
+    label: $t('text2sql.page.example.question'),
+  },
   {
     component: 'Select',
     componentProps: {
@@ -255,12 +298,18 @@ export const exampleSchema: VbenFormSchema[] = [
   },
   {
     component: 'Input',
-    componentProps: { placeholder: $t('text2sql.page.example.relatedTablesPlaceholder') },
+    componentProps: {
+      placeholder: $t('text2sql.page.example.relatedTablesPlaceholder'),
+    },
     fieldName: 'related_tables',
     help: $t('text2sql.page.example.relatedTablesHelp'),
     label: $t('text2sql.page.example.relatedTables'),
   },
-  { component: 'Textarea', fieldName: 'note', label: $t('text2sql.page.example.note') },
+  {
+    component: 'Textarea',
+    fieldName: 'note',
+    label: $t('text2sql.page.example.note'),
+  },
   {
     component: 'RadioGroup',
     componentProps: {

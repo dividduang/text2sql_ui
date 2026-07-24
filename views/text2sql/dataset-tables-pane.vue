@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import type { VbenFormProps } from '@vben/common-ui';
-import type { OnActionClickParams, VxeTableGridOptions } from '#/adapter/vxe-table';
+
+import type { AIText2SqlTableParams, AIText2SqlTableResult } from '../../api';
+
 import type {
-  AIText2SqlTableParams,
-  AIText2SqlTableResult,
-} from '../../api';
+  OnActionClickParams,
+  VxeTableGridOptions,
+} from '#/adapter/vxe-table';
 
 import { ref, watch } from 'vue';
 
-import { VbenButton, useVbenModal } from '@vben/common-ui';
+import { useVbenModal, VbenButton } from '@vben/common-ui';
 import { MaterialSymbolsAdd } from '@vben/icons';
 import { $t } from '@vben/locales';
 
@@ -16,6 +18,7 @@ import { message } from 'antdv-next';
 
 import { useVbenForm } from '#/adapter/form';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
+
 import {
   createSelectedTableApi,
   deleteSelectedTableApi,
@@ -23,7 +26,6 @@ import {
   getSelectedTableListApi,
   updateSelectedTableApi,
 } from '../../api';
-
 import { selectedTableSchema, useSelectedTableColumns } from './data';
 
 const props = defineProps<{ datasetId?: number }>();
@@ -33,7 +35,11 @@ const formOptions: VbenFormProps = {
   showCollapseButton: true,
   submitButtonOptions: { content: $t('common.query') },
   schema: [
-    { component: 'Input', fieldName: 'table_name', label: $t('text2sql.page.table.name') },
+    {
+      component: 'Input',
+      fieldName: 'table_name',
+      label: $t('text2sql.page.table.name'),
+    },
     {
       component: 'Select',
       componentProps: {
@@ -90,11 +96,17 @@ function onRefresh() {
   gridApi.query();
 }
 
-function onActionClick({ code, row }: OnActionClickParams<AIText2SqlTableResult>) {
+function onActionClick({
+  code,
+  row,
+}: OnActionClickParams<AIText2SqlTableResult>) {
   switch (code) {
     case 'delete': {
       deleteSelectedTableApi(row.id).then(() => {
-        message.success({ content: $t('text2sql.page.table.unselected'), key: 'action_process_msg' });
+        message.success({
+          content: $t('text2sql.page.table.unselected'),
+          key: 'action_process_msg',
+        });
         onRefresh();
       });
       break;
@@ -230,10 +242,16 @@ const [PickModal, pickModalApi] = useVbenModal({
       </VbenButton>
     </template>
   </Grid>
-  <Modal content-class="px-4 py-4 md:px-5 md:py-5" :title="$t('text2sql.page.table.editTitle')">
+  <Modal
+    content-class="px-4 py-4 md:px-5 md:py-5"
+    :title="$t('text2sql.page.table.editTitle')"
+  >
     <Form />
   </Modal>
-  <PickModal content-class="px-4 py-4 md:px-5 md:py-5" :title="$t('text2sql.page.table.pick')">
+  <PickModal
+    content-class="px-4 py-4 md:px-5 md:py-5"
+    :title="$t('text2sql.page.table.pick')"
+  >
     <div class="flex flex-col gap-4">
       <a-alert type="info" show-icon>
         <template #message>{{ $t('text2sql.page.table.pickAlert') }}</template>
